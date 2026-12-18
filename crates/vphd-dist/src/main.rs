@@ -85,7 +85,7 @@ const fn warned_choice(name: &'static str, value: &'static str, description: &'s
 const AUTO_DETECTION: &str = "Auto detection";
 
 /// The installer's first page: the picture settings, as the setup's window offers them.
-const PICTURE: [Setting; 7] = [
+const PICTURE: [Setting; 6] = [
     Setting {
         group: "Supersampling",
         key: "supersample",
@@ -107,7 +107,7 @@ const PICTURE: [Setting; 7] = [
         ],
     },
     Setting {
-        group: "Full model detail reaches",
+        group: "Model detail distance",
         key: "detail_distance",
         choices: &[
             choice(AUTO_DETECTION, "auto", true, "The mod picks the distance each time the game starts, from your processor and your graphics card's video memory."),
@@ -130,24 +130,14 @@ const PICTURE: [Setting; 7] = [
         ],
     },
     Setting {
-        group: "Shadow reach",
+        group: "Shadow distance",
         key: "shadow_distance",
         choices: &[
-            choice(AUTO_DETECTION, "auto", true, "The mod picks how far shadows reach each time the game starts, from your graphics card's video memory."),
-            choice("Game", "1", false, "Shadows reach as far as in the game."),
-            choice("2× farther", "2", false, "Shadows reach twice as far as in the game."),
-            choice("3×", "3", false, "Shadows reach three times as far as in the game."),
-            choice("4×", "4", false, "Shadows reach four times as far as in the game."),
-        ],
-    },
-    Setting {
-        group: "Sharp shadows reach",
-        key: "shadow_near_distance",
-        choices: &[
-            choice("Game", "1", true, "Shadows near the camera are as sharp as the game draws them, out to the game's distance."),
-            choice("2× farther", "2", false, "Shadows stay sharp, and small objects keep their shadows, out to twice the game's distance. The same shadow map then covers more ground, so shadows near the camera look coarser."),
-            choice("3×", "3", false, "Shadows stay sharp, and small objects keep their shadows, out to three times the game's distance. The same shadow map then covers more ground, so shadows near the camera look coarser."),
-            choice("4×", "4", false, "Shadows stay sharp, and small objects keep their shadows, out to four times the game's distance. The same shadow map then covers more ground, so shadows near the camera look coarser."),
+            choice(AUTO_DETECTION, "auto", true, "The mod picks how far shadows are drawn each time the game starts, from your graphics card's video memory."),
+            choice("Game", "1", false, "Shadows are drawn as far as in the game."),
+            choice("2× farther", "2", false, "Shadows are drawn twice as far as in the game."),
+            choice("3×", "3", false, "Shadows are drawn three times as far as in the game."),
+            choice("4×", "4", false, "Shadows are drawn four times as far as in the game."),
         ],
     },
     Setting {
@@ -202,7 +192,7 @@ const MORE: [Setting; 7] = [
         ],
     },
     Setting {
-        group: "Ambient occlusion (ReShade)",
+        group: "Ambient occlusion (Optional ReShade)",
         key: "ambient_occlusion",
         choices: &[
             choice("Off", "0", true, "The picture is shaded as the game shades it."),
@@ -210,7 +200,7 @@ const MORE: [Setting; 7] = [
         ],
     },
     Setting {
-        group: "Sharpening (ReShade)",
+        group: "Sharpening (Optional ReShade)",
         key: "sharpen",
         choices: &[
             choice("Off", "0", true, "The picture stays as smooth as supersampling makes it."),
@@ -278,13 +268,17 @@ fn warning_steps(settings: &[Setting]) -> String {
     for s in settings {
         for c in s.choices {
             let Some(w) = c.warn_with else { continue };
+            let setting = match s.group.split_once(" (") {
+                Some((name, _)) => name,
+                None => s.group,
+            };
             xml.push_str(&format!(
                 "        <installStep name=\"{title}\">\n            <visible operator=\"And\">\n                <flagDependency flag=\"{}\" value=\"{}\" />\n                <flagDependency flag=\"{}\" value=\"{}\" />\n            </visible>\n            <optionalFileGroups order=\"Explicit\">\n                <group name=\"{title}\" type=\"SelectAll\">\n                    <plugins order=\"Explicit\">\n                        <plugin name=\"{}\">\n                            <description>{}</description>\n                            <conditionFlags>\n                                <flag name=\"{}_warning_shown\">1</flag>\n                            </conditionFlags>\n                            <typeDescriptor><type name=\"Required\" /></typeDescriptor>\n                        </plugin>\n                    </plugins>\n                </group>\n            </optionalFileGroups>\n        </installStep>\n",
                 s.key,
                 c.value,
                 w.key,
                 w.when,
-                xml_text(&format!("{} stays {}", s.group, c.name.to_lowercase())),
+                xml_text(&format!("{setting} stays {}", c.name.to_lowercase())),
                 xml_text(w.note),
                 s.key,
                 title = xml_text(w.title),
@@ -772,8 +766,8 @@ mod tests {
             "sharpening's On choice and the warning page depend on it, nothing else"
         );
         assert_eq!(config.matches("<type name=\"CouldBeUsable\" />").count(), 1);
-        let Some(group) = config.split("<group name=\"Sharpening (ReShade)\"").nth(1) else { panic!("the FOMOD has no Sharpening (ReShade) group") };
-        let Some(on) = group.split("<plugin name=\"On\">").nth(1) else { panic!("the Sharpening (ReShade) group has no On choice") };
+        let Some(group) = config.split("<group name=\"Sharpening (Optional ReShade)\"").nth(1) else { panic!("the FOMOD has no Sharpening (Optional ReShade) group") };
+        let Some(on) = group.split("<plugin name=\"On\">").nth(1) else { panic!("the Sharpening (Optional ReShade) group has no On choice") };
         assert!(on.contains("CouldBeUsable") && on.contains("At 3× supersampling it hardly shows"), "{on}");
     }
 
@@ -791,6 +785,7 @@ mod tests {
         assert!(visible.contains("<flagDependency flag=\"supersample\" value=\"3\" />"), "{visible}");
         assert!(page.contains("<type name=\"Required\" />") && !page.contains("<files>"), "the page's entry installs nothing: {page}");
         assert!(page.contains("To turn sharpening off, go back to More settings."), "{page}");
+        assert!(page.contains("<plugin name=\"Sharpening stays on\">"), "the entry names the setting without its label's note: {page}");
         let Some(more) = config.split("<installStep name=\"More settings\">").nth(1) else { panic!("the FOMOD has no More settings page") };
         assert!(more.contains("<installStep name=\"Sharpening at 3× supersampling\">"), "the warning page comes after More settings");
     }

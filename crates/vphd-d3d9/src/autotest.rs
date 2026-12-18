@@ -362,7 +362,7 @@ fn sleep_callers() -> String {
     listed.join(", ")
 }
 
-/// `Sleep` and `SleepEx` as the game's imports reach them: the return address and the
+/// `Sleep` and `SleepEx` as the game's imports call them: the return address and the
 /// milliseconds go to `note_sleep_from`, whose return value replaces the milliseconds before the jump
 /// to the real function with the caller's frame untouched.
 #[unsafe(naked)]
@@ -480,7 +480,7 @@ extern "C" fn tick_for(caller: usize) -> u32 {
 const RAND_CALLER: usize = 0x4000_0000;
 static O_RAND: AtomicUsize = AtomicUsize::new(0);
 
-/// `rand` as the game's imports reach it: the return address goes to `note_clock`, marked with
+/// `rand` as the game's imports call it: the return address goes to `note_clock`, marked with
 /// `RAND_CALLER`, then the C runtime's `rand` runs with the caller's frame untouched.
 #[unsafe(naked)]
 unsafe extern "C" fn rand() {
@@ -497,7 +497,7 @@ unsafe extern "C" fn rand() {
     )
 }
 
-/// `QueryPerformanceCounter` as the game's imports reach it: the return address and the output
+/// `QueryPerformanceCounter` as the game's imports call it: the return address and the output
 /// pointer go to `counter_for`, whose result is returned with the argument popped.
 #[unsafe(naked)]
 unsafe extern "system" fn query_performance_counter() {
@@ -512,7 +512,7 @@ unsafe extern "system" fn query_performance_counter() {
     )
 }
 
-/// `GetTickCount` as the game's imports reach it: the return address goes to `tick_for`, whose
+/// `GetTickCount` as the game's imports call it: the return address goes to `tick_for`, whose
 /// result is returned.
 #[unsafe(naked)]
 unsafe extern "system" fn get_tick_count() {
@@ -1505,7 +1505,7 @@ fn play(device: *mut c_void, run: &mut Run, draws: u32) {
                     continue;
                 }
                 if run.elapsed >= frames {
-                    end(2, &format!("no frame reached {count} draws in {frames} frames (last {draws})"));
+                    end(2, &format!("no frame had {count} draws in {frames} frames (last {draws})"));
                 }
             }
             Step::Log(text) => {

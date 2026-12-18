@@ -38,7 +38,7 @@ pub struct Config {
     /// to 4), for sharper shadow edges.
     pub shadow_scale: u32,
     /// Multiple of the 512-unit radius the game's far shadow map covers (1 = the game's, up to
-    /// 4, fractions allowed); shadows reach that much farther.
+    /// 4, fractions allowed); shadows are drawn that much farther.
     pub shadow_distance: f32,
     /// Multiple of the 90-unit radius the game's near (sharp) shadow map covers (1 = the
     /// game's, up to 4, fractions allowed); shadows stay sharp, and small objects keep theirs,

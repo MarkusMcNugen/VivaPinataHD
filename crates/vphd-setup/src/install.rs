@@ -3,7 +3,7 @@
 //! The mod is the renderer `d3d9.dll`, its `vphd.ini`, the HD textures, and the XLiveLessNess
 //! `xlive.dll` with its folder, copied from the `mod` folder beside this program, plus the
 //! large-address-aware flag on the game's program so HD textures fit in its memory. XLiveLessNess
-//! signs in with the player name the player chose, which can reach an offline account's saves; a
+//! signs in with the player name the player chose, which can open an offline account's saves; a
 //! player who keeps the game folder's own `xlive.dll` gets no XLiveLessNess, and that `xlive.dll`
 //! and its `xlive.ini` stay. Every file written is listed in `VivaPinataHD-installed.txt`; every
 //! file it replaces, and the program before the flag, is first kept in `VivaPinataHD-backup\`.
@@ -39,7 +39,7 @@ pub struct Options {
     pub translate_cursor: bool,
     /// Multiple of the game's 1344x1344 shadow maps, 1 to 4.
     pub shadow_scale: u32,
-    /// Multiple of the game's distance that shadows reach, 1 to 4, fractions allowed.
+    /// Multiple of the game's distance that shadows are drawn to, 1 to 4, fractions allowed.
     pub shadow_distance: f32,
     /// Multiple of the game's distance that shadows stay sharp, 1 to 4, fractions allowed.
     pub shadow_near_distance: f32,
@@ -330,7 +330,7 @@ pub fn ini_text(o: &Options) -> String {
          [shadows]\n\
          ; Draw shadows from shadow maps this many times the size of the game's 1344x1344 ones: 1 = the game's, up to 4, or auto\n\
          shadow_scale = {}\n\
-         ; Shadows reach this multiple of the game's distance: 1 = the game's, up to 4, fractions allowed, or auto\n\
+         ; Shadows are drawn out to this multiple of the game's distance: 1 = the game's, up to 4, fractions allowed, or auto\n\
          shadow_distance = {}\n\
          ; Shadows stay sharp, and small objects keep their shadows, out to this multiple of the game's distance: 1 = the game's, up to 4, fractions allowed\n\
          shadow_near_distance = {}\n\
@@ -385,7 +385,7 @@ fn settings_text(o: &Options) -> String {
     let on = |b: bool| if b { "on" } else { "off" };
     let times = |n: u32| if n == 1 { "off".to_string() } else { format!("{n}×") };
     format!(
-        "supersampling {}, texture filtering {}, full model detail {}× as far, shadows {}×, shadow reach {}×, sharp shadows reach {}×, piñata fur {} layers, smooth 60 fps {}, soft shadow edges {}, sharp menu text {}, smooth bloom and depth of field {}, cursor lined up while supersampling {}, ambient occlusion {}, sharpening {}",
+        "supersampling {}, texture filtering {}, model detail distance {}×, shadows {}×, shadow distance {}×, sharp shadow distance {}×, piñata fur {} layers, smooth 60 fps {}, soft shadow edges {}, sharp menu text {}, smooth bloom and depth of field {}, cursor lined up while supersampling {}, ambient occlusion {}, sharpening {}",
         times(o.supersample),
         times(o.anisotropy),
         o.detail_distance,
@@ -453,7 +453,7 @@ pub fn read_options(game: &Path, picks: &Picks) -> Result<Option<Found>, String>
 }
 
 /// The settings that take `auto`, by the window's names, in the window's order.
-const AUTO_ORDER: [&str; 5] = ["supersampling", "full model detail", "shadows", "shadow reach", "piñata fur"];
+const AUTO_ORDER: [&str; 5] = ["supersampling", "model detail distance", "shadows", "shadow distance", "piñata fur"];
 
 /// Records whether the setting the window calls `name` is set to `auto`.
 fn mark_auto(autos: &mut Vec<&'static str>, name: &'static str, auto: bool) {
@@ -503,12 +503,12 @@ fn parse_options(text: &str, source: &str, picks: &Picks, o: &mut Options, notes
             },
             "shadow_distance" if auto => {
                 o.shadow_distance = picks.shadow_distance;
-                mark_auto(autos, "shadow reach", true);
+                mark_auto(autos, "shadow distance", true);
             }
             "shadow_distance" => match value.parse::<f32>() {
                 Ok(n) if (1.0..=4.0).contains(&n) => {
                     o.shadow_distance = n;
-                    mark_auto(autos, "shadow reach", false);
+                    mark_auto(autos, "shadow distance", false);
                 }
                 _ => notes.push(format!("In {source}, shadow_distance is \"{value}\", which is not 1 to 4 or auto. The window shows {}× instead.", o.shadow_distance)),
             },
@@ -518,12 +518,12 @@ fn parse_options(text: &str, source: &str, picks: &Picks, o: &mut Options, notes
             },
             "detail_distance" if auto => {
                 o.detail_distance = picks.detail_distance;
-                mark_auto(autos, "full model detail", true);
+                mark_auto(autos, "model detail distance", true);
             }
             "detail_distance" => match value.parse::<f32>() {
                 Ok(n) if (1.0..=16.0).contains(&n) => {
                     o.detail_distance = n;
-                    mark_auto(autos, "full model detail", false);
+                    mark_auto(autos, "model detail distance", false);
                 }
                 _ => notes.push(format!("In {source}, detail_distance is \"{value}\", which is not 1 to 16 or auto. The window shows {}× instead.", o.detail_distance)),
             },
@@ -944,7 +944,7 @@ mod tests {
         let read = read_options(&game, &Picks::TYPICAL)?;
         fs::remove_dir_all(&root).map_err(|e| e.to_string())?;
         let Some(found) = read else { return Err("the settings were not found".into()) };
-        assert_eq!(found.autos, vec!["supersampling", "full model detail", "shadows", "shadow reach", "piñata fur"]);
+        assert_eq!(found.autos, vec!["supersampling", "model detail distance", "shadows", "shadow distance", "piñata fur"]);
         Ok(())
     }
 

@@ -1,0 +1,77 @@
+# Hugo + Hextra config for the Viva Piñata HD documentation site.
+# Structure follows github.com/imfing/hextra-starter-template.
+
+baseURL: https://markusmcnugen.github.io/VivaPinataHD/
+title: Viva Piñata HD
+locale: en-us
+enableRobotsTXT: true
+enableGitInfo: true
+
+module:
+  hugoVersion:
+    extended: true
+    min: 0.166.0
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - identifier: docs
+      name: Docs
+      pageRef: /docs
+      weight: 1
+    - name: Download
+      weight: 2
+      url: https://www.nexusmods.com/vivapinata/mods/12
+    - name: Search
+      weight: 3
+      params:
+        type: search
+    - name: GitHub
+      weight: 4
+      url: https://github.com/MarkusMcNugen/VivaPinataHD
+      params:
+        icon: github
+
+params:
+  description: Viva Piñata for Windows, sharper and smoother without changing its art.
+
+  navbar:
+    displayTitle: false
+    displayLogo: true
+    logo:
+      path: images/logo.png
+      width: 126
+      height: 40
+
+  page:
+    width: wide
+
+  theme:
+    default: system
+    displayToggle: true
+
+  footer:
+    displayCopyright: true
+    displayPoweredBy: true
+
+  editURL:
+    enable: true
+    base: https://github.com/MarkusMcNugen/VivaPinataHD/edit/main/wiki/content
+
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      tokenize: forward
+
+  toc:
+    displayTags: true

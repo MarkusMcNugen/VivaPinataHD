@@ -127,7 +127,7 @@ pub(crate) fn reduce_in_one_pass(on: bool) -> usize {
 /// The sizes a reduction from `internal` to `output` passes through, largest first: `output`
 /// doubled along each axis, no further than `internal`, for as long as `internal` is more than
 /// twice the last size. No pass then shrinks an axis more than twice, so every sample of the
-/// internal frame reaches the back buffer.
+/// internal frame counts in the back buffer.
 fn reduction_steps(internal: (u32, u32), output: (u32, u32)) -> Vec<(u32, u32)> {
     let mut sizes = Vec::new();
     let mut size = output;

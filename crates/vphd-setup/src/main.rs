@@ -108,6 +108,9 @@ struct Setup {
     player: String,
     /// The account whose saves XLiveLessNess keeps, or `None` for a new player.
     keep: Option<u64>,
+    /// The logo at the window's top, or `None` when it could not be decoded and the name is
+    /// drawn in text instead.
+    logo: Option<egui::TextureHandle>,
 }
 
 impl Setup {
@@ -118,6 +121,9 @@ impl Setup {
             family.insert(0, "comic".into());
         }
         cc.egui_ctx.set_fonts(fonts);
+        // The window's colors are drawn for egui's light theme; with Windows in dark mode egui would
+        // otherwise give the player name box a near-black background under the window's dark ink.
+        cc.egui_ctx.set_theme(egui::ThemePreference::Light);
         cc.egui_ctx.all_styles_mut(|style| {
             style.text_styles.insert(TextStyle::Body, FontId::proportional(18.0));
             style.text_styles.insert(TextStyle::Button, FontId::proportional(18.0));
@@ -153,6 +159,13 @@ impl Setup {
                 hardware::Picks::TYPICAL
             }
         };
+        let logo = match logo_texture(&cc.egui_ctx) {
+            Ok(texture) => Some(texture),
+            Err(why) => {
+                log.push((false, format!("{why} The window shows its name in text instead.")));
+                None
+            }
+        };
         let options = install::Options {
             supersample: picks.supersample,
             shadow_scale: picks.shadow_scale,
@@ -175,6 +188,7 @@ impl Setup {
             use_xlln: true,
             player: String::new(),
             keep: None,
+            logo,
         };
         setup.load_settings();
         setup.load_xlive();
@@ -183,7 +197,7 @@ impl Setup {
 
     /// Reads the saved accounts and the game folder's xlive setup, and starts the Games for
     /// Windows LIVE choices from them: an XLiveLessNess already there keeps its player (and the
-    /// account its name reaches); otherwise XLiveLessNess is chosen when there is no other setup
+    /// account its name opens); otherwise XLiveLessNess is chosen when there is no other setup
     /// or a saved account it can keep, with the Windows user name as the player name.
     fn load_xlive(&mut self) {
         let saves = match install::saves_dir() {
@@ -434,6 +448,28 @@ fn flag_border(rect: egui::Rect) -> Vec<egui::Shape> {
     shapes
 }
 
+/// The Viva Piñata HD logo, an RGBA PNG at twice the size the window draws it.
+const LOGO_PNG: &[u8] = include_bytes!("../assets/logo.png");
+
+/// The size the window draws the logo at, in points.
+const LOGO_SIZE: Vec2 = Vec2::new(360.0, 114.5);
+
+/// The embedded logo as a texture, or why it could not be decoded.
+fn logo_texture(ctx: &egui::Context) -> Result<egui::TextureHandle, String> {
+    let mut decoder = png::Decoder::new(std::io::Cursor::new(LOGO_PNG));
+    decoder.set_transformations(png::Transformations::normalize_to_color8());
+    let mut reader = decoder.read_info().map_err(|e| format!("The logo cannot be read: {e}."))?;
+    let Some(size) = reader.output_buffer_size() else { return Err("The logo is too large to decode.".into()) };
+    let mut rgba = vec![0; size];
+    let info = reader.next_frame(&mut rgba).map_err(|e| format!("The logo cannot be decoded: {e}."))?;
+    if info.color_type != png::ColorType::Rgba {
+        return Err(format!("The logo decodes as {:?}, not RGBA.", info.color_type));
+    }
+    rgba.truncate(info.buffer_size());
+    let image = egui::ColorImage::from_rgba_unmultiplied([info.width as usize, info.height as usize], &rgba);
+    Ok(ctx.load_texture("logo", image, egui::TextureOptions::LINEAR))
+}
+
 /// "Viva Piñata HD" in the logo's colors, every letter outlined in dark ink like the game's logo.
 fn title(ui: &mut egui::Ui) {
     let job = |color_of: &dyn Fn(usize, char) -> Color32| {
@@ -482,8 +518,14 @@ impl eframe::App for Setup {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         backdrop(&ctx.layer_painter(egui::LayerId::background()), ctx.viewport_rect());
+        let logo = self.logo.as_ref().map(|texture| texture.id());
         let mut page = |ui: &mut egui::Ui| {
-            title(ui);
+            match logo {
+                Some(id) => {
+                    ui.add(egui::Image::from_texture(egui::load::SizedTexture::new(id, LOGO_SIZE)));
+                }
+                None => title(ui),
+            }
             ui.add_space(28.0);
             let flags = ui.painter().add(egui::Shape::Noop);
             let panel = egui::Frame::new()
@@ -533,7 +575,7 @@ impl eframe::App for Setup {
                     });
                     multiple_row(
                         ui,
-                        "Full model detail reaches:",
+                        "Model detail distance:",
                         &mut self.options.detail_distance,
                         &[(1.0, "Game"), (2.0, "2× farther"), (4.0, "4×"), (8.0, "8×"), (16.0, "16×")],
                     );
@@ -545,14 +587,8 @@ impl eframe::App for Setup {
                     });
                     multiple_row(
                         ui,
-                        "Shadow reach:",
+                        "Shadow distance:",
                         &mut self.options.shadow_distance,
-                        &[(1.0, "Game"), (2.0, "2× farther"), (3.0, "3×"), (4.0, "4×")],
-                    );
-                    multiple_row(
-                        ui,
-                        "Sharp shadows reach:",
-                        &mut self.options.shadow_near_distance,
                         &[(1.0, "Game"), (2.0, "2× farther"), (3.0, "3×"), (4.0, "4×")],
                     );
                     ui.horizontal_wrapped(|ui| {
@@ -566,8 +602,8 @@ impl eframe::App for Setup {
                     ui.checkbox(&mut self.options.sharp_text, "Sharp menu text");
                     ui.checkbox(&mut self.options.smooth_post_upscale, "Smooth bloom and depth of field");
                     ui.checkbox(&mut self.options.translate_cursor, "Keep the cursor lined up while supersampling");
-                    ui.checkbox(&mut self.options.ambient_occlusion, "Ambient occlusion: soft extra shade in creases and corners (ReShade)");
-                    ui.checkbox(&mut self.options.sharpen, "Sharpening: AMD's contrast-adaptive sharpening (ReShade)")
+                    ui.checkbox(&mut self.options.ambient_occlusion, "Ambient occlusion: soft shade in creases and corners (Optional ReShade)");
+                    ui.checkbox(&mut self.options.sharpen, "Sharpening: AMD's contrast-adaptive sharpening (Optional ReShade)")
                         .on_hover_text(SHARPEN_AT_3X);
                     if self.options.sharpen && self.options.supersample >= 3 {
                         ui.label(RichText::new(SHARPEN_AT_3X).color(LEAF_RED));

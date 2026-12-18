@@ -12,7 +12,7 @@
 //! result, and premultiplied color follows its alpha. Companions live in video memory only;
 //! they are released before a device reset and rebuilt cell by cell from the managed pages.
 //!
-//! The page table's lock is never held across a call that can reach this library's hooks:
+//! The page table's lock is never held across a call that can call into this library's hooks:
 //! creating a texture runs `texture_created`, which takes it.
 
 use core::ffi::c_void;
@@ -29,7 +29,7 @@ type TextureLockFn = unsafe extern "system" fn(*mut c_void, u32, *mut D3DLOCKED_
 const PAGE: u32 = 256;
 const SCALE: u32 = 4;
 /// Largest step between neighboring alpha values, out of 255, that a cell with sharp coverage
-/// edges reaches; one-pixel antialiased edges step by 128 or more, blurred cells by far less.
+/// edges has; one-pixel antialiased edges step by 128 or more, blurred cells by far less.
 const SHARP_STEP: u8 = 96;
 
 static O_TEXTURE_LOCK: AtomicUsize = AtomicUsize::new(0);

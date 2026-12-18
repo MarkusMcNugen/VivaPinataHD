@@ -1,7 +1,7 @@
 //! In-memory changes to Viva Pinata.exe v1.0, applied from `DllMain` before any game code runs:
 //! the settings limit on the render size, the in-game resolution list, the launcher check, an
 //! optional render size forced to a multiple of the desktop for supersampling, the fur shell
-//! count, the reach of the near and far shadow maps, and how far models keep their detail.
+//! count, the distance of the near and far shadow maps, and how far models keep their detail.
 //!
 //! The executable has no relocation table and always loads at 0x400000. Every site is checked
 //! against the bytes of the unmodified build (or of the same change already applied to the file)
@@ -332,7 +332,7 @@ pub fn live(name: &str, value: f32) -> Result<String, String> {
             let radius = game * value;
             let was = f32::from_bits(u32_at(at));
             write(at, &radius.to_le_bytes())?;
-            Ok(format!("{which} shadows reach {radius} (they reached {was})"))
+            Ok(format!("{which} shadows are drawn to {radius} (they were drawn to {was})"))
         }
         "fixed_clock" => {
             let entry = vphd_frame_seconds_entry as *const () as usize;
@@ -388,7 +388,7 @@ pub fn apply() {
         FAR_SHADOW.store(radius.to_bits(), Ordering::Release);
         let operand = (FAR_SHADOW.as_ptr() as usize as u32).to_le_bytes().to_vec();
         steps.push((
-            format!("far shadows reach {radius} (game: {FAR_SHADOW_RADIUS_GAME})"),
+            format!("far shadows are drawn to {radius} (game: {FAR_SHADOW_RADIUS_GAME})"),
             FAR_SHADOW_LOADS.iter().map(|&va| (va + 2, operand.clone())).collect(),
         ));
     }
@@ -397,7 +397,7 @@ pub fn apply() {
         NEAR_SHADOW.store(radius.to_bits(), Ordering::Release);
         let operand = (NEAR_SHADOW.as_ptr() as usize as u32).to_le_bytes().to_vec();
         steps.push((
-            format!("sharp shadows reach {radius} (game: {NEAR_SHADOW_RADIUS_GAME})"),
+            format!("sharp shadows are drawn to {radius} (game: {NEAR_SHADOW_RADIUS_GAME})"),
             NEAR_SHADOW_LOADS.iter().map(|&va| (va + 2, operand.clone())).collect(),
         ));
     }
@@ -455,12 +455,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_games_detail_call_reaches_sqrtf() {
+    fn the_games_detail_call_goes_to_sqrtf() {
         assert_eq!(call_target(DETAIL_SQRT_CALL, [0xE8, 0x45, 0x9C, 0xC0, 0xFF]), Some(SQRTF));
     }
 
     #[test]
-    fn a_rewritten_call_reaches_its_new_target() {
+    fn a_rewritten_call_goes_to_its_new_target() {
         for target in [SQRTF, 0x1000_0000, 0x7FFF_0000, DETAIL_SQRT_CALL + 5] {
             let [a, b, c, d] = call_operand(DETAIL_SQRT_CALL, target);
             assert_eq!(call_target(DETAIL_SQRT_CALL, [0xE8, a, b, c, d]), Some(target));

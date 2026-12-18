@@ -1,11 +1,11 @@
-//! XLiveLessNess accounts: the XUID a player name gives, names that reach a saved account's XUID,
+//! XLiveLessNess accounts: the XUID a player name gives, names that match a saved account's XUID,
 //! and the accounts the game's saves belong to.
 //!
 //! XLiveLessNess gives a player the XUID 0xE000000000000000 | CRC32(name), CRC32 as zlib computes
 //! it over the name's ASCII bytes. The game locks each save to its player's XUID, which is the
 //! number in the profile's file name, `<XUID>-Viva Pinata Settings.VivaProfile`. A name whose
 //! CRC32 equals the low half of such an XUID makes XLiveLessNess present that account, so its saves
-//! open unchanged. That reaches the accounts offline xlive setups use (XUIDs 0xE0000000xxxxxxxx),
+//! open unchanged. That covers the accounts offline xlive setups use (XUIDs 0xE0000000xxxxxxxx),
 //! not online Games for Windows LIVE accounts (0x0009...).
 
 use std::fs;
@@ -16,7 +16,7 @@ use std::path::Path;
 const OFFLINE_HIGH: u64 = 0xE000_0000;
 /// The longest player name XLiveLessNess keeps.
 pub const MAX_NAME: usize = 15;
-/// Letters or digits appended to a name to reach a saved account: 2 chosen, 4 worked out.
+/// Letters or digits appended to a name to match a saved account: 2 chosen, 4 worked out.
 pub const CODE_LEN: usize = 6;
 const ALNUM: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
@@ -104,7 +104,7 @@ pub fn name_for(prefix: &str, xuid: u64) -> Result<String, String> {
             }
         }
     }
-    Err(format!("No name starting {prefix} reaches account {xuid:016X}; try another name."))
+    Err(format!("No name starting {prefix} matches account {xuid:016X}. Try another name."))
 }
 
 /// An account the game has saved a profile for.
@@ -181,7 +181,7 @@ mod tests {
     }
 
     #[test]
-    fn a_name_reaches_an_offline_account_and_never_an_online_one() -> Result<(), String> {
+    fn a_name_matches_an_offline_account_and_never_an_online_one() -> Result<(), String> {
         let name = name_for("Markus", 0xE000_0000_DEAD_BEEF)?;
         assert!(name.starts_with("Markus") && name.len() == 6 + CODE_LEN, "{name}");
         assert!(name.bytes().all(|b| b.is_ascii_alphanumeric()), "{name}");

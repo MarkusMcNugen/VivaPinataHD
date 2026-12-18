@@ -64,7 +64,7 @@ impl Picks {
 }
 
 /// The settings for `hw`. Video memory sets how many pixels a frame may have, how detailed
-/// shadows are and how far they reach; supersampling is the largest of 3, 2 or 1 whose picture fits
+/// shadows are and how far they are drawn; supersampling is the largest of 3, 2 or 1 whose picture fits
 /// that budget and the renderer's 7680 × 4320 limit. A 12 GB card has no budget below that limit:
 /// an RTX 5070 drew 3× at 2560 × 1440 at the game's own 59 fps with 12 ms of each frame to spare.
 /// The processor's threads set how far models keep their detail and how many fur layers piñatas

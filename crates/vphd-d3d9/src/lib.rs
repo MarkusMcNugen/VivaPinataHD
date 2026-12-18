@@ -129,8 +129,8 @@ unsafe fn load_system_d3d9(reshade: Option<windows::Win32::Foundation::HMODULE>)
     REAL_CREATE9.load(Ordering::Acquire) != 0
 }
 
-// The C runtime's DLL startup calls `DllMain` by its stdcall name; a label made here reaches the
-// linker without entering the export table, which then holds only the system DLL's names.
+// The C runtime's DLL startup calls `DllMain` by its stdcall name; a label made here goes to the
+// linker without entering the export table, which then lists only the system DLL's names.
 core::arch::global_asm!(".globl \"_DllMain@12\"", "\"_DllMain@12\":", "jmp {main}", main = sym dll_main);
 
 /// Library entry point: on process attach reads the configuration, loads the system `d3d9.dll`,

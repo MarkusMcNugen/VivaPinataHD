@@ -1,0 +1,17 @@
+[package]
+name = "vphd-pkg"
+description = "Reads Viva Pinata .pkg packages: CAFF containers, their streams, chunks and textures"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vphd-pkg"
+path = "src/main.rs"
+
+[dependencies]
+flate2 = "1.1.11"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+texpresso = "2.0.2"
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }

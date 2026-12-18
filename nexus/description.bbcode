@@ -1,0 +1,86 @@
+[size=5][b]Description[/b][/size]
+Viva Piñata HD makes the 2007 Windows release of Viva Piñata sharper and smoother without changing its art. The game draws its picture at a higher resolution, swaps in HD versions of its textures, sharpens and extends its shadows and keeps a steady 60 fps on current Windows. Optional ambient occlusion and sharpening come with it, off until you turn them on. The mod saves a copy of everything it changes, so uninstalling puts the game back as it was.
+
+[size=5][b]Installation instructions[/b][/size]
+[b]Files[/b]
+[list]
+[*][b]Setup[/b] (VivaPinataHD-0.1.0.zip): the setup window and everything it installs. Use this one without a mod manager.
+[*][b]FOMOD[/b] (VivaPinataHD-0.1.0-fomod.zip): the same mod for Vortex and other mod managers.
+[*][b]Vortex extension[/b] (Vortex-extension-Viva-Pinata.zip): lets Vortex manage Viva Piñata. Needed once, before the FOMOD.
+[/list]
+
+[b]With the setup[/b]
+[list=1]
+[*]Download the [b]Setup[/b] file and unzip it anywhere.
+[*]Run VivaPinataHD\VivaPinataHD-Setup.exe. It finds the game, checks its version, and chooses the picture settings for your graphics card, processor and screen.
+[*]Click [b]Install[/b], then start Viva Piñata the way you always do.
+[/list]
+Run the setup again to change a setting ([b]Save settings[/b]) or to remove the mod ([b]Uninstall[/b]). Uninstall puts back every file the mod replaced.
+
+[b]With Vortex[/b]
+[list=1]
+[*]Download the [b]Vortex extension[/b] file. Close Vortex, unzip the file into %APPDATA%\Vortex\plugins\game-vivapinata, and start Vortex again. Vortex then lists [b]Game: Viva Piñata[/b] and finds the game.
+[*]Download the [b]FOMOD[/b] file with Vortex and deploy it. Its installer offers every setting the setup offers, and whether to install XLiveLessNess. Supersampling, model detail, shadows, shadow reach and fur start at [b]Auto detection[/b], which the mod picks for your graphics card, processor and screen each time the game starts.
+[*]A mod manager cannot give the game the 4 GB of memory the HD textures need. Start [b]Viva Piñata HD Setup[/b] from Vortex's dashboard once and choose [b]Give the game 4 GB of memory[/b]. Until then the game shows its own textures.
+[*]The FOMOD's XLiveLessNess signs in as Player1. To open gardens saved under another offline account, choose that account in the same setup window and click [b]Save settings[/b].
+[/list]
+Remove the mod through Vortex. The extension also removes the records XLiveLessNess wrote and the settings, preset and log ReShade wrote, which Vortex would otherwise leave behind.
+
+[b]Your saves[/b]
+Viva Piñata was built on Games for Windows LIVE, and the game needs an xlive.dll to start. Its servers are gone, so the mod ships XLiveLessNess, an open-source replacement, set up offline. Saves stay where the game has always kept them.
+
+The game locks each save to the number of the account that made it, and XLiveLessNess makes that number from the player name. The setup asks for a player name and starts from your Windows user name. When it finds saves from an offline account, it offers to keep them. It then adds a six-character code to the name so the number matches, and your gardens open as before.
+
+Saves from an online Games for Windows LIVE account, one linked to an Xbox Live gamertag, cannot be matched this way. When the game folder already has an xlive.dll, the setup lets you keep it instead of XLiveLessNess.
+
+[b]Settings and problems[/b]
+The settings are in vphd.ini in the game folder, and the setup shows and changes them. A mod manager's installer puts its choices in VivaPinataHD\settings, and vphd.ini takes their place for any setting it names. The readme in the download lists every setting.
+
+Ambient occlusion and sharpening start off. Turn them on with their checkboxes in the setup window, or on the second page of the FOMOD installer. The bundled ReShade loads only while one of them is on. Sharpening hardly shows at 3× supersampling, because the mod sharpens the large picture and shrinking it to your screen smooths most of it away. At 2× or with supersampling off it shows clearly. When you pick sharpening together with 3× supersampling, the setup window shows a warning in red, and the FOMOD installer adds a page that explains it.
+[list]
+[*]The HD textures do not appear: run VivaPinataHD-Setup.exe. If it offers [b]Give the game 4 GB of memory[/b], choose it.
+[*]The game runs near 30 fps: check that precise_timer = 1 in vphd.ini.
+[*]To report a problem, set log = 1 in vphd.ini, play until it happens, and attach %LOCALAPPDATA%\VivaPinataHD\vphd.log.
+[/list]
+
+[size=5][b]Main features[/b][/size]
+[list]
+[*]Supersampling: the game draws the picture at 2× or 3× your screen size and shrinks it to fit, for clean edges on fur, grass and fences.
+[*]Every common resolution up to 3840 wide in the game's own list, past its 1920x1200 limit.
+[*]4,235 of the game's textures in HD, upscaled from the originals and swapped in as the game loads them. The game's own files are not changed.
+[*]Menu icons at 4× and menu text drawn from letters redrawn at four times their size.
+[*]16× anisotropic filtering, so textures stay sharp at a distance and at an angle.
+[*]Shadows from shadow maps up to 4× the game's size, reaching farther, with smooth instead of stepped edges.
+[*]Models keep full detail, and distant objects stay drawn, up to 16× the game's distance.
+[*]Fuller piñata fur: up to 64 layers instead of the game's 16.
+[*]A steady 60 fps on current Windows, where the game otherwise falls toward 30 fps.
+[*]Picture settings chosen for your graphics card, processor and screen.
+[*]Name labels over piñatas and characters sit where the game places them at its own 720p, at any resolution. Without the fix they sink lower the larger the picture.
+[*]Optional ambient occlusion and sharpening from a bundled ReShade. They are drawn before the menus, labels and buttons, so those stay as the game draws them. Both start off.
+[*]XLiveLessNess in place of Games for Windows LIVE, offline, with a player name chosen so gardens saved under an offline account still open.
+[/list]
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*]Viva Piñata for Windows, version 1.0. The setup checks the program and names the version it found.
+[*]Windows. The mod is tested on Windows 11.
+[*]About 1 GB of free space in the game's folder.
+[*]For Vortex, the Vortex extension from this page's files.
+[/list]
+[b]Mods that do not work alongside this one[/b]
+[list]
+[*]Mods that bring their own d3d9.dll cannot be installed with this one, because only one d3d9.dll fits in the game folder. That includes a ReShade installed on its own and the mods built on one. This mod brings its own ReShade for its ambient occlusion and sharpening.
+[*]Texture Packer also changes textures while the game runs and may conflict.
+[*]Other mods are untested with this one.
+[/list]
+
+[size=5][b]Shout outs[/b][/size]
+[list]
+[*][url=https://gitlab.com/GlitchyScripts/xlivelessness]XLiveLessNess[/url] by Glitchy Scripts, under the GNU LGPL 2.1, which lets the game start without Games for Windows LIVE.
+[*][url=https://reshade.me]ReShade[/url] by crosire, under the BSD 3-Clause license, which draws the ambient occlusion and sharpening.
+[*][url=https://github.com/rj200/Glamarye_Fast_Effects_for_ReShade]Glamarye Fast Effects[/url] by Robert Jessop, under the MIT license, for the ambient occlusion.
+[*]AMD FidelityFX contrast-adaptive sharpening, ported to ReShade by SLSNe and Marty McFly, from [url=https://github.com/CeeJayDK/SweetFX]SweetFX[/url] by CeeJayDK, under the MIT license.
+[*][url=https://github.com/crozynski/comicneue]Comic Neue[/url], the setup window's font, by The Comic Neue Project Authors, under the SIL Open Font License 1.1.
+[*]The HD textures were made from the game's own textures with [url=https://openmodeldb.info/models/1x-BCGone-Smooth]BCGone Smooth[/url] by mutin-choler and [url=https://openmodeldb.info/models/4x-GameAI-2-0]GameAI 2.0[/url] by tal, both under the WTFPL.
+[/list]
+Viva Piñata is a trademark of Microsoft. This mod is not affiliated with or endorsed by Microsoft or Rare, and it needs your own copy of the game. The mod's own code is licensed under the MIT license or the Apache License 2.0, at your option.

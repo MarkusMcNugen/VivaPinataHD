@@ -1,0 +1,8 @@
+Viva Piñata HD 0.1.0 (Setup), VivaPinataHD-0.1.0.zip, main file:
+The setup window and everything it installs. Unzip it anywhere and run VivaPinataHD\VivaPinataHD-Setup.exe. Use this one without a mod manager.
+
+Viva Piñata HD 0.1.0 (FOMOD), VivaPinataHD-0.1.0-fomod.zip, main file:
+The same mod for Vortex and other mod managers. Install the Vortex extension first. Then start Viva Piñata HD Setup from Vortex's dashboard once to give the game the 4 GB of memory the HD textures need.
+
+Vortex extension for Viva Piñata, Vortex-extension-Viva-Pinata.zip, miscellaneous file:
+Lets Vortex manage Viva Piñata. Close Vortex, unzip it into %APPDATA%\Vortex\plugins\game-vivapinata and start Vortex again. Needed once, before the FOMOD.

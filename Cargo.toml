@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/vphd-d3d9", "crates/vphd-setup", "crates/vphd-hardware", "crates/vphd-pkg", "crates/vphd-dist"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Mark Newton"]
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+windows = "0.101.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

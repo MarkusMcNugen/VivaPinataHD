@@ -1,0 +1,21 @@
+[package]
+name = "vphd-setup"
+description = "Viva Pinata HD installer and settings window"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "VivaPinataHD-Setup"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.38.0"
+rfd = "0.18.0"
+sha2 = "0.11.3"
+vphd-hardware = { path = "../vphd-hardware" }
+winreg = "0.56.0"
+
+[build-dependencies]
+winresource = "0.1.34"

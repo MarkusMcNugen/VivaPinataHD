@@ -1,0 +1,14 @@
+[package]
+name = "vphd-hardware"
+description = "The PC's graphics card, processor and screen, and the Viva Pinata HD settings they suit"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+winreg = "0.56.0"
+
+[dependencies.windows]
+workspace = true
+features = ["Win32_Graphics_Gdi"]

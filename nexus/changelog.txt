@@ -1,0 +1,11 @@
+Version 0.1.1
+The setup and the renderer are signed by Variably Constant, so Windows names a verified publisher.
+The setup's player name box is readable when Windows is in dark mode.
+The setup shows the Viva Piñata HD logo at its top.
+Ambient occlusion and sharpening are marked (Optional ReShade) in the setup and the FOMOD installer.
+The distance settings are named Shadow distance and Model detail distance, as vphd.ini names them.
+The setup and the FOMOD installer no longer offer the sharp shadow distance. The game's own distance gives the sharpest shadows near the camera, and vphd.ini still accepts shadow_near_distance.
+A documentation site is at https://markusmcnugen.github.io/VivaPinataHD/
+
+Version 0.1.0
+First public release.

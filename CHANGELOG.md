@@ -9,10 +9,12 @@ the commit log has one commit per version, and this file records what each versi
   near black with dark text.
 - The setup shows the Viva Piñata HD logo at its top.
 - Ambient occlusion and sharpening read "(Optional ReShade)" in the setup and the FOMOD.
-- Shadow reach and full model detail reaches are now named Shadow distance and Model detail
-  distance, as `vphd.ini` names them.
+- The distance settings are named Shadow distance and Model detail distance, as `vphd.ini` names
+  them.
 - The setup and the FOMOD no longer offer the sharp shadow distance. The game's own distance gives
-  the sharpest shadows near the camera; `vphd.ini` still takes `shadow_near_distance`.
+  the sharpest shadows near the camera, and `vphd.ini` still takes `shadow_near_distance`.
+- The setup and the renderer are signed by Variably Constant, so Windows names a verified
+  publisher.
 - A documentation site at [markusmcnugen.github.io/VivaPinataHD](https://markusmcnugen.github.io/VivaPinataHD/).
 
 ## 0.1.0

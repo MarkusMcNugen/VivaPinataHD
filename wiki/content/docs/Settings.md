@@ -22,11 +22,11 @@ have, how detailed shadows are and how far they are drawn:
 
 | Video memory | Pixels a frame may have | `shadow_scale` | `shadow_distance` |
 |---|---|---|---|
-| 12 GB or more | up to the renderer's 7680x4320 limit | 4 | 4 |
+| 12 GB or more | Up to the renderer's 7680x4320 limit | 4 | 4 |
 | 8 to 11 GB | 20 million | 4 | 2 |
 | 4 to 7 GB | 9 million | 3 | 2 |
 | 2 or 3 GB | 9 million | 2 | 1 |
-| under 2 GB | none, so no supersampling | 1 | 1 |
+| Under 2 GB | None, so no supersampling | 1 | 1 |
 
 Supersampling is the largest of 3×, 2× and off whose picture fits both that budget and the
 renderer's 7680x4320 limit. A 1920x1080 screen gets 3× with 8 GB or more and 2× with 2 to 7 GB. A
@@ -40,7 +40,7 @@ as both add draws the processor prepares:
 |---|---|---|
 | 16 or more, with 8 GB of video memory or more | 16 | 64 |
 | 8 or more | 4 | 32 |
-| fewer | 2 | 16 |
+| Fewer | 2 | 16 |
 
 When the hardware cannot be read, `auto` uses the settings for a typical gaming PC: 2×
 supersampling, `shadow_scale` 3, `shadow_distance` 2, `detail_distance` 4 and `fur_shells` 32.
@@ -53,7 +53,7 @@ The default is the value the mod uses when no file names the setting.
 | Setting | Default | What it does |
 |---|---|---|
 | `supersample` | 1 | Render at this multiple of the screen size: 1 (off), 2, 3 or `auto` |
-| `output` | desktop | The screen mode to show: `desktop` or `WIDTHxHEIGHT` |
+| `output` | `desktop` | The screen mode to show: `desktop` or `WIDTHxHEIGHT` |
 | `anisotropy` | 16 | Anisotropic filtering, 1 (off) to 16 |
 | `smooth_post_upscale` | 1 | Enlarge bloom and depth of field smoothly |
 | `unlock_resolutions` | 1 | List every common resolution up to 3840 wide |

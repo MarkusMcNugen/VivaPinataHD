@@ -7,11 +7,11 @@ Viva Piñata HD comes as three files, on [Nexus Mods](https://www.nexusmods.com/
 and in the [latest release](https://github.com/MarkusMcNugen/VivaPinataHD/releases/latest) on
 GitHub.
 
-| File | Use it for |
+| File | What it is |
 |---|---|
-| `VivaPinataHD-0.1.1.zip` | the setup window and everything it installs, without a mod manager |
-| `VivaPinataHD-0.1.1-fomod.zip` | the same mod for Vortex and other mod managers |
-| `Vortex-extension-Viva-Pinata.zip` | letting Vortex manage Viva Piñata, needed once before the FOMOD |
+| `VivaPinataHD-0.1.1.zip` | The setup window and everything it installs, for use without a mod manager |
+| `VivaPinataHD-0.1.1-fomod.zip` | The same mod for Vortex and other mod managers |
+| `Vortex-extension-Viva-Pinata.zip` | Lets Vortex manage Viva Piñata, needed once before the FOMOD |
 
 ## Requirements
 

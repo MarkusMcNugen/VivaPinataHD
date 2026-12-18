@@ -20,12 +20,12 @@ on GitHub.
 
 ## Where to start
 
-| To | Read |
-|---|---|
-| install, update or remove the mod | [Installing](Installing.md): the setup, Vortex, what changes in the game folder, uninstalling |
-| change how it looks or runs | [Settings](Settings.md): every setting, Auto detection, ambient occlusion and sharpening |
-| keep your gardens | [Saves and XLiveLessNess](Saves-and-XLiveLessNess.md): the player name and the saves it opens |
-| fix a problem | [Troubleshooting](Troubleshooting.md): missing textures, frame rate, logs |
-| see the difference | [Comparisons](Comparisons.md): the same moments with and without the mod |
-| know what the mod does to the game | [How it works](How-it-works.md): the renderer, the textures, shadows, timing and the effects |
-| build it yourself | [Building](Building.md): the toolchain, the crates and the release packages |
+| What you want | Page | What it covers |
+|---|---|---|
+| Install, update or remove the mod | [Installing](Installing.md) | The setup, Vortex, what changes in the game folder, and uninstalling |
+| Change how it looks or runs | [Settings](Settings.md) | Every setting, Auto detection, ambient occlusion and sharpening |
+| Keep your gardens | [Saves and XLiveLessNess](Saves-and-XLiveLessNess.md) | The player name and the saves it opens |
+| Fix a problem | [Troubleshooting](Troubleshooting.md) | Missing textures, frame rate and logs |
+| See the difference | [Comparisons](Comparisons.md) | The same moments with and without the mod |
+| Understand what the mod does to the game | [How it works](How-it-works.md) | The renderer, the textures, shadows, timing and the effects |
+| Build it yourself | [Building](Building.md) | The toolchain, the crates and the release packages |

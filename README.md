@@ -94,14 +94,14 @@ With Vortex, first install the Vortex extension (`Vortex-extension-Viva-Pinata.z
 
 The [documentation site](https://markusmcnugen.github.io/VivaPinataHD/) has the details.
 
-| To | Read |
+| What you want | Page |
 |---|---|
-| install, update or remove the mod, and see what changes in the game folder | [Installing](https://markusmcnugen.github.io/VivaPinataHD/docs/installing/) |
-| change how it looks or runs, with every setting and how Auto detection picks them | [Settings](https://markusmcnugen.github.io/VivaPinataHD/docs/settings/) |
-| keep your gardens when XLiveLessNess replaces Games for Windows LIVE | [Saves and XLiveLessNess](https://markusmcnugen.github.io/VivaPinataHD/docs/saves-and-xlivelessness/) |
-| fix missing textures or a low frame rate, or report a problem | [Troubleshooting](https://markusmcnugen.github.io/VivaPinataHD/docs/troubleshooting/) |
-| see the same moments with and without the mod | [Comparisons](https://markusmcnugen.github.io/VivaPinataHD/docs/comparisons/) |
-| know what the mod does to the game | [How it works](https://markusmcnugen.github.io/VivaPinataHD/docs/how-it-works/) |
+| Install, update or remove the mod, and see what changes in the game folder | [Installing](https://markusmcnugen.github.io/VivaPinataHD/docs/installing/) |
+| Change how it looks or runs, with every setting and how Auto detection picks them | [Settings](https://markusmcnugen.github.io/VivaPinataHD/docs/settings/) |
+| Keep your gardens when XLiveLessNess replaces Games for Windows LIVE | [Saves and XLiveLessNess](https://markusmcnugen.github.io/VivaPinataHD/docs/saves-and-xlivelessness/) |
+| Fix missing textures or a low frame rate, or report a problem | [Troubleshooting](https://markusmcnugen.github.io/VivaPinataHD/docs/troubleshooting/) |
+| See the same moments with and without the mod | [Comparisons](https://markusmcnugen.github.io/VivaPinataHD/docs/comparisons/) |
+| Understand what the mod does to the game | [How it works](https://markusmcnugen.github.io/VivaPinataHD/docs/how-it-works/) |
 
 ## Building from source
 

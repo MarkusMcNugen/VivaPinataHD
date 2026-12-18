@@ -1,9 +1,46 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/MarkusMcNugen/VivaPinataHD/main/images/logo.png" alt="Viva Piñata HD logo" width="600"/>
+
 # Viva Piñata HD
 
-A renderer mod for the 2007 Windows release of Viva Piñata that makes the game sharper, smoother and more detailed without changing its art.
+**Viva Piñata for Windows, sharper and smoother without changing its art.**
+
+[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-Viva%20Pi%C3%B1ata%20HD-d98f40?style=flat-square)](https://www.nexusmods.com/vivapinata/mods/12)
+[![GitHub release](https://img.shields.io/github/v/release/MarkusMcNugen/VivaPinataHD?style=flat-square)](https://github.com/MarkusMcNugen/VivaPinataHD/releases/latest)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square)](#credits-and-licenses)
+[![Game: Viva Piñata 1.0 for Windows](https://img.shields.io/badge/game-Viva%20Pi%C3%B1ata%201.0%20for%20Windows-0078D6?style=flat-square)](#requirements)
+
+**[Download on Nexus Mods](https://www.nexusmods.com/vivapinata/mods/12)** | [Latest release](https://github.com/MarkusMcNugen/VivaPinataHD/releases/latest) | [Quick start](#quick-start) | [Settings](#settings) | [Changelog](https://github.com/MarkusMcNugen/VivaPinataHD/blob/main/CHANGELOG.md)
+
+A Direct3D 9 renderer for the 2007 Windows release. It draws the game at up to 3× your screen size, swaps in 4,235 HD textures as the game loads them and holds a steady 60 fps, with settings chosen for your PC.
+
+<img src="https://raw.githubusercontent.com/MarkusMcNugen/VivaPinataHD/main/images/garden-wide-split.jpg" alt="The garden at one moment, the game's own look on the left and Viva Piñata HD on the right"/>
+
+</div>
+
+---
+
+<details>
+<summary><b>Table of contents</b></summary>
+
+- [Features](#features)
+- [Quick start](#quick-start)
+- [Requirements](#requirements)
+- [What the setup changes](#what-the-setup-changes)
+- [Saves and XLiveLessNess](#saves-and-xlivelessness)
+- [Settings](#settings)
+- [Troubleshooting](#troubleshooting)
+- [Building from source](#building-from-source)
+- [Repository layout](#repository-layout)
+- [Credits and licenses](#credits-and-licenses)
+
+</details>
+
+## Features
 
 <details open>
-<summary><b>Features</b></summary>
+<summary><b>What you get</b></summary>
 
 - Supersampling: the game renders at 2× or 3× your screen size and is reduced to it, for clean edges on fur, grass and fences.
 - Every common resolution up to 3840 wide in the game's own list, past its 1920x1200 limit.
@@ -22,22 +59,24 @@ A renderer mod for the 2007 Windows release of Viva Piñata that makes the game 
 
 </details>
 
-<details>
-<summary><b>Table of contents</b></summary>
+<details open>
+<summary><b>More comparisons</b></summary>
 
-- [Quick start](#quick-start)
-- [Requirements](#requirements)
-- [What the setup changes](#what-the-setup-changes)
-- [Saves and XLiveLessNess](#saves-and-xlivelessness)
-- [Settings](#settings)
-- [Troubleshooting](#troubleshooting)
-- [Building from source](#building-from-source)
-- [Repository layout](#repository-layout)
-- [Credits and licenses](#credits-and-licenses)
+Each picture shows one moment twice, the game's own look on the left and Viva Piñata HD on the right.
+
+<p align="center"><img src="https://raw.githubusercontent.com/MarkusMcNugen/VivaPinataHD/main/images/leafos-close.jpg" alt="Leafos up close, the game's own look on the left and Viva Piñata HD on the right" width="640"></p>
+
+![The pond, the game's own look on the left and Viva Piñata HD on the right](https://raw.githubusercontent.com/MarkusMcNugen/VivaPinataHD/main/images/garden-pond-split.jpg)
+
+![The garden path, the game's own look on the left and Viva Piñata HD on the right](https://raw.githubusercontent.com/MarkusMcNugen/VivaPinataHD/main/images/garden-path-split.jpg)
+
+![Menu text, the game's own letters on the left and the redrawn letters on the right](https://raw.githubusercontent.com/MarkusMcNugen/VivaPinataHD/main/images/menu-text-close.jpg)
 
 </details>
 
 ## Quick start
+
+Download the files from the [latest release](https://github.com/MarkusMcNugen/VivaPinataHD/releases/latest) or from [Nexus Mods](https://www.nexusmods.com/vivapinata/mods/12), where Vortex can install the mod for you once the Vortex extension is in.
 
 1. Unzip `VivaPinataHD-0.1.0.zip` anywhere.
 2. Run `VivaPinataHD\VivaPinataHD-Setup.exe`. It finds the game, checks that it is version 1.0, and chooses the picture settings for your graphics card, processor and screen.
@@ -45,7 +84,7 @@ A renderer mod for the 2007 Windows release of Viva Piñata that makes the game 
 
 To change a setting later, run the setup again: it shows the installed settings and stores new ones with **Save settings**. **Uninstall** removes everything the mod added and puts back what it replaced.
 
-With Vortex, first install the Vortex extension (`Vortex-extension-Viva-Pinata.zip`, which Vortex lists as **Game: Viva Piñata**), so Vortex can manage the game. Then install `VivaPinataHD-0.1.0-fomod.zip`. Its installer offers every setting the setup offers, and whether to install XLiveLessNess. Supersampling, model detail, shadows, shadow reach and fur start at **Auto detection**, which the mod picks for your graphics card, processor and screen each time the game starts. A mod manager cannot give the game the 4 GB of memory the HD textures need, so start **Viva Piñata HD Setup** from Vortex's dashboard once and choose **Give the game 4 GB of memory**. Until then the game shows its own textures. The FOMOD's XLiveLessNess signs in as Player1. To open gardens saved under another offline account, choose that account in the same window and click **Save settings**. Remove the mod through Vortex. The extension also removes the records XLiveLessNess wrote into its folder, and the settings, preset and log ReShade wrote into its own.
+With Vortex, first install the Vortex extension (`Vortex-extension-Viva-Pinata.zip`, which Vortex lists as **Game: Viva Piñata**), so Vortex can manage the game. Then install `VivaPinataHD-0.1.0-fomod.zip`. Its installer offers every setting the setup offers, and whether to install XLiveLessNess. Supersampling, model detail, shadows, shadow reach and fur start at **Auto detection**, which the mod picks for your graphics card, processor and screen each time the game starts. A mod manager cannot give the game the 4 GB of memory the HD textures need, so start **Viva Piñata HD Setup** from Vortex's dashboard once and choose **Give the game 4 GB of memory**. Until then the game shows its own textures. The FOMOD's XLiveLessNess signs in as Player1. To open gardens saved under another offline account, choose that account in the same window and click **Save settings**. Remove the mod through Vortex. The extension also removes the records XLiveLessNess wrote and the settings, preset and log ReShade wrote, which Vortex would otherwise leave behind.
 
 ## Requirements
 
@@ -146,6 +185,9 @@ Build each crate in its own command. Building them together unifies their depend
 | `crates/vphd-dist` | Builds the release folder and zip |
 | `crates/vphd-pkg` | Reads the game's `.pkg` packages and their textures |
 | `reshade` | The shaders the bundled ReShade draws, and their licenses |
+| `vortex` | The Vortex extension that lets Vortex manage Viva Piñata |
+| `nexus` | The Nexus Mods page texts: description, summary and file descriptions |
+| `images` | The logo and comparison pictures this README shows |
 
 ## Credits and licenses
 
